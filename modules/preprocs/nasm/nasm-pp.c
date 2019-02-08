@@ -366,7 +366,7 @@ static ListGen *list;
  * FIXME: We should *really* be able to configure this at run time,
  * or even have the hash table automatically expanding when necessary.
  */
-#define NHASH 31
+#define NHASH 4096
 
 /*
  * The current set of multi-line macros we have defined.
@@ -2249,7 +2249,10 @@ if_condition(Token * tline, int i)
                     case PP_ELIFNUM:
                     case PP_IFNNUM:
                     case PP_ELIFNNUM:
-                        j = (t->type == TOK_NUMBER);
+                        while (tok_is_(t, "+") || tok_is_(t, "-") ||
+                                   tok_type_(t, TOK_WHITESPACE))
+                            t = t->next;
+                        j = (t && t->type == TOK_NUMBER);
                         break;
                     case PP_IFSTR:
                     case PP_ELIFSTR:
@@ -2310,6 +2313,9 @@ expand_macros_in_string(char **p)
     Token *line = tokenise(*p);
     line = expand_smacro(line);
     *p = detoken(line, FALSE);
+    do
+        line = delete_Token(line);
+    while (line);
 }
 
 /**
@@ -2729,6 +2735,7 @@ do_directive(Token * tline)
             inc->next = istk;
             inc->conds = NULL;
             inc->fp = inc_fopen(p, &newname);
+            nasm_free(p);
             inc->fname = nasm_src_set_fname(newname);
             inc->lineno = nasm_src_set_linnum(0);
             inc->lineinc = 1;
@@ -5048,6 +5055,7 @@ pp_getline(void)
                 }
                 istk = i->next;
                 list->downlevel(LIST_INCLUDE);
+                nasm_free(i->fname);
                 nasm_free(i);
                 if (!istk)
                     return NULL;
