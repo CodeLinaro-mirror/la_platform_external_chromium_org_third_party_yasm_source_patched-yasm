@@ -73,7 +73,7 @@ IF(regen_init_plugin_c)
         FILE(APPEND ${INIT_PLUGIN_C}
              "    yasm_register_module(YASM_MODULE_${_type}, \"${_keyword}\", &${_data});\n")
     ENDFOREACH(module)
-    FILE(APPEND ${INIT_PLUGIN_C} "}\n") 
+    FILE(APPEND ${INIT_PLUGIN_C} "}\n")
 ELSE(regen_init_plugin_c)
     MESSAGE(STATUS "Not regenerating static modules file (unchanged)")
 ENDIF(regen_init_plugin_c)
@@ -88,12 +88,14 @@ IF(BUILD_SHARED_LIBS)
         ${YASM_MODULES_SRC}
         )
     TARGET_LINK_LIBRARIES(yasmstd libyasm)
+    IF(YASM_INSTALL)
+        IF(WIN32)
+            INSTALL(TARGETS yasmstd LIBRARY DESTINATION bin)
 
-    IF(WIN32)
-        INSTALL(TARGETS yasmstd LIBRARY DESTINATION bin)
-    ELSE(WIN32)
-        INSTALL(TARGETS yasmstd LIBRARY DESTINATION lib)
-    ENDIF(WIN32)
+        ELSE(WIN32)
+            INSTALL(TARGETS yasmstd LIBRARY DESTINATION lib)
+        ENDIF(WIN32)
+    ENDIF()
 ELSE(BUILD_SHARED_LIBS)
     ADD_LIBRARY(yasmstd
         init_plugin.c
