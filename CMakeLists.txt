@@ -6,8 +6,9 @@ endif (COMMAND cmake_policy)
 
 
 # Clear out C Flags for this project, as our parent project has
-# settings that will cause a lot of issues
-SET(CMAKE_C_FLAGS "-O2")
+# settings that will cause a lot of issues, clang finds a lot of issues
+# so we will disable all erorrs.
+SET(CMAKE_C_FLAGS "-O2 -Wno-all")
 OPTION(BUILD_SHARED_LIBS "Build shared libraries" OFF)
 OPTION(ENABLE_NLS "Enable message translations" OFF)
 OPTION(YASM_BUILD_TESTS "Enable building of tests" ON)
