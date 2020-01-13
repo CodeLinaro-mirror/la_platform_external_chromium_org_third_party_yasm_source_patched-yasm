@@ -76,7 +76,7 @@ struct yasm_expr {
      * terms, as some operations may allow more than two operand terms
      * (ADD, MUL, OR, AND, XOR).
      */
-    yasm_expr__item terms[2];
+    yasm_expr__item terms[3];
 };
 
 /** Create a new expression e=a op b.
