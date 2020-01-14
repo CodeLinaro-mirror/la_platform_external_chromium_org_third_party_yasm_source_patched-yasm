@@ -222,8 +222,8 @@ expr_xform_bc_dist_base(/*@returned@*/ /*@only@*/ yasm_expr *e,
         yasm_expr *sube;
         yasm_intnum *intn;
         yasm_symrec *sym = NULL;
-        /*@dependent@*/ yasm_section *sect2;
-        /*@dependent@*/ /*@null@*/ yasm_bytecode *precbc2;
+        /*@dependent@*/ yasm_section *sect2 = NULL;
+        /*@dependent@*/ /*@null@*/ yasm_bytecode *precbc2 = NULL;
 
         /* First look for an (-1*symrec) term */
         if (e->terms[i].type != YASM_EXPR_EXPR)
@@ -913,7 +913,7 @@ expr_lift_segoff(yasm_expr *e, int calc_bc_dist)
 {
     yasm_expr *retval = NULL;
     int i;
-    
+
     if (e->op < YASM_EXPR_LOGIC || e->op == YASM_EXPR_SEGOFF) {
         i = e->op == YASM_EXPR_SEGOFF ? 1 : 0;
         for (; i<e->numterms; i++) {
@@ -1108,7 +1108,7 @@ yasm_expr__copy_except(const yasm_expr *e, int except)
 {
     yasm_expr *n;
     int i;
-    
+
     n = yasm_xmalloc(sizeof(yasm_expr) +
                      sizeof(yasm_expr__item)*(e->numterms<2?0:e->numterms-2));
 

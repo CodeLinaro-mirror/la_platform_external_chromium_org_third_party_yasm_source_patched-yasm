@@ -1,5 +1,5 @@
 #ifdef _WIN32
-#include <windows.h>
+#include <Windows.h>
 #include <io.h>
 #endif
 #include <stdlib.h>
